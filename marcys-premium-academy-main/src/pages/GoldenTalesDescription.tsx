@@ -74,54 +74,38 @@ const GoldenTalesDescription = () => {
 
       <div className="mx-auto max-w-7xl">
 
+        {/* TEXT LEFT - IMAGE RIGHT */}
+
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
 
-          {/* LEFT IMAGE */}
+          {/* LEFT CONTENT */}
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex justify-center"
-          >
-            {data.image && (
-              <img
-                src={data.image}
-                alt={data.heading}
-                className="w-full max-w-[650px] rounded-3xl object-cover shadow-2xl"
-              />
-            )}
-          </motion.div>
-
-          {/* RIGHT CONTENT */}
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
             className="flex flex-col justify-center"
           >
 
-            <h2 className="mb-6 font-serif text-3xl font-bold leading-tight text-[#e3b32c] sm:text-4xl lg:text-5xl">
+            <h2 className="mb-6 font-serif text-3xl font-bold leading-tight text-[#e3b32c] sm:text-4xl lg:text-5xl whitespace-pre-line">
               {data.heading}
             </h2>
 
             {data.description1 && (
-              <p className="text-justify text-base leading-8 text-gray-300 sm:text-lg">
+              <p className="whitespace-pre-line text-justify text-base leading-8 text-gray-300 sm:text-lg">
                 {data.description1}
               </p>
             )}
 
             {data.description2 && (
-              <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
+              <p className="mt-6 whitespace-pre-line text-justify text-base leading-8 text-gray-300 sm:text-lg">
                 {data.description2}
               </p>
             )}
 
             {data.description3 && (
-              <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
+              <p className="mt-6 whitespace-pre-line text-justify text-base leading-8 text-gray-300 sm:text-lg">
                 {data.description3}
               </p>
             )}
@@ -141,6 +125,24 @@ const GoldenTalesDescription = () => {
 
             </div>
 
+          </motion.div>
+
+          {/* RIGHT IMAGE */}
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="flex justify-center"
+          >
+            {data.image && (
+              <img
+                src={data.image}
+                alt={data.heading}
+                className="w-full max-w-[650px] rounded-3xl object-cover shadow-2xl"
+              />
+            )}
           </motion.div>
 
         </div>
