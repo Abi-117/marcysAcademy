@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Sidebar from "./Sidebar";
+import HeroSliderManager from "./HeroSliderManager";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -149,6 +150,9 @@ const AdminIndexPage = () => {
             }
           />
         </div>
+
+        <HeroSliderManager />
+
 
         {/* STATS */}
         <div className="mb-6">
