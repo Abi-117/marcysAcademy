@@ -22,7 +22,7 @@ import EnhancedServiceCard from "@/components/EnhancedServiceCard";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { API_BASE, SERVER_BASE } from "../config";
-
+import GoldenTalesDescription from "./GoldenTalesDescription";
 import servicesHero from "@/assets/services-hero.jpg";
 
 interface Service {
@@ -282,6 +282,7 @@ const Services = () => {
           </div>
         </section>
       )}
+      <GoldenTalesDescription />
 
       <Footer />
     </div>
