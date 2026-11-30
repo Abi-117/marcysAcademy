@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Replace this path with your actual Golden Tales image
-import goldenTalesImage from "@/assets/golden-tales.png";
+import goldenTalesImage from "@/assets/hero-2.jpg";
 
 const GoldenTalesDescription = () => {
   const phoneNumber = "9840198348";
