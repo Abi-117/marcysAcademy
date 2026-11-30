@@ -24,8 +24,7 @@ import awardRoutes from "./routes/awardRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
 import goldenTalesRoutes from "./routes/goldenTales.js";
 import heroSlideRoutes from "./routes/heroSlides.js";
-import goldenTalesDescriptionRoutes from "./routes/goldenTalesDescriptionRoutes";
-
+import goldenTalesDescriptionRoutes from "./routes/goldenTalesDescriptionRoutes.js";
 
 dotenv.config();
 const app = express();
