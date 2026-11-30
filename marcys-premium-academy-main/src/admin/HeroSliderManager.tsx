@@ -349,7 +349,7 @@ const HeroSliderManager = () => {
         </div>
 
         {/* TITLE */}
-        <div className="space-y-2">
+        {/* <div className="space-y-2">
           <label className="block font-medium">
             Title
           </label>
@@ -362,10 +362,10 @@ const HeroSliderManager = () => {
             placeholder="Enter hero title"
             className="w-full border rounded-lg p-3"
           />
-        </div>
+        </div> */}
 
         {/* SUBTITLE */}
-        <div className="space-y-2">
+        {/* <div className="space-y-2">
           <label className="block font-medium">
             Subtitle
           </label>
@@ -378,7 +378,7 @@ const HeroSliderManager = () => {
             rows={4}
             className="w-full border rounded-lg p-3 resize-y"
           />
-        </div>
+        </div> */}
 
         {/* ORDER */}
         <div className="space-y-2">
@@ -471,7 +471,7 @@ const HeroSliderManager = () => {
                 />
 
                 <div className="p-4 space-y-3">
-                  <h3 className="font-semibold text-lg">
+                  {/* <h3 className="font-semibold text-lg">
                     {slide.title || "Untitled Slide"}
                   </h3>
 
@@ -479,7 +479,7 @@ const HeroSliderManager = () => {
                     <p className="text-sm text-muted-foreground">
                       {slide.subtitle}
                     </p>
-                  )}
+                  )} */}
 
                   <div className="flex items-center justify-between text-sm">
                     <span>
