@@ -84,9 +84,9 @@ const HeroSlider = () => {
       </AnimatePresence>
 
       {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/50" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-background/35 to-background/10" />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-background/10" />
 
       {/* Slide indicators */}
       {heroImages.length > 1 && (
