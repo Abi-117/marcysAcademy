@@ -1,25 +1,82 @@
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
-// Replace this path with your actual Golden Tales image
-import goldenTalesImage from "@/assets/hero-2.jpg";
+const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
+interface GoldenTalesDescriptionData {
+  image: string;
+  heading: string;
+  description1: string;
+  description2: string;
+  description3: string;
+  buttonText: string;
+  phone: string;
+  isActive: boolean;
+}
+
+const defaultData: GoldenTalesDescriptionData = {
+  image: "",
+  heading: "Golden Tales – Story Academy",
+  description1: "",
+  description2: "",
+  description3: "",
+  buttonText: "Book Now",
+  phone: "9840198348",
+  isActive: true,
+};
 
 const GoldenTalesDescription = () => {
-  const phoneNumber = "9840198348";
+  const [data, setData] =
+    useState<GoldenTalesDescriptionData>(defaultData);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const res = await fetch(
+          `${API_URL}/api/golden-tales-description`
+        );
+
+        if (!res.ok) throw new Error("Fetch failed");
+
+        const result = await res.json();
+
+        setData({
+          ...defaultData,
+          ...result,
+        });
+      } catch (error) {
+        console.error("Golden Tales Description:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchContent();
+  }, []);
+
+  if (loading || !data.isActive) return null;
 
   const handleBookNow = () => {
-    window.location.href = `tel:${phoneNumber}`;
+    const phone = data.phone.replace(/[^\d+]/g, "");
+
+    if (phone) {
+      window.location.href = `tel:${phone}`;
+    }
   };
 
   return (
     <section className="relative overflow-hidden bg-[#1c1c1c] px-5 py-16 sm:px-8 lg:px-12">
+
       <div className="mx-auto max-w-7xl">
 
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
 
-          {/* LEFT - GOLDEN TALES IMAGE */}
+          {/* LEFT IMAGE */}
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -28,14 +85,16 @@ const GoldenTalesDescription = () => {
             transition={{ duration: 0.7 }}
             className="flex justify-center"
           >
-            <img
-              src={goldenTalesImage}
-              alt="Marcys Academy Golden Tales Story Academy"
-              className="w-full max-w-[650px] rounded-3xl object-cover shadow-2xl"
-            />
+            {data.image && (
+              <img
+                src={data.image}
+                alt={data.heading}
+                className="w-full max-w-[650px] rounded-3xl object-cover shadow-2xl"
+              />
+            )}
           </motion.div>
 
-          {/* RIGHT - DESCRIPTION */}
+          {/* RIGHT CONTENT */}
 
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -45,58 +104,49 @@ const GoldenTalesDescription = () => {
             className="flex flex-col justify-center"
           >
 
-            {/* Heading */}
-
             <h2 className="mb-6 font-serif text-3xl font-bold leading-tight text-[#e3b32c] sm:text-4xl lg:text-5xl">
-              Golden Tales – Story Academy
+              {data.heading}
             </h2>
 
-            {/* Description 1 */}
+            {data.description1 && (
+              <p className="text-justify text-base leading-8 text-gray-300 sm:text-lg">
+                {data.description1}
+              </p>
+            )}
 
-            <p className="text-justify text-base leading-8 text-gray-300 sm:text-lg">
-              Golden Tales is Marcys Academy's creative storytelling program
-              designed to nurture young minds through the magical world of
-              stories. This engaging journey helps children develop language
-              skills, creativity, imagination, confidence and expressive
-              communication through storytelling, role-play and stage performance.
-            </p>
+            {data.description2 && (
+              <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
+                {data.description2}
+              </p>
+            )}
 
-            {/* Description 2 */}
+            {data.description3 && (
+              <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
+                {data.description3}
+              </p>
+            )}
 
-            <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
-              Through interactive sessions, children explore stories, build
-              imaginative ideas, learn expressive storytelling techniques and
-              bring characters to life. The program encourages children to speak
-              confidently, express emotions, communicate creatively and develop
-              a love for storytelling.
-            </p>
-
-            {/* Description 3 */}
-
-            <p className="mt-6 text-justify text-base leading-8 text-gray-300 sm:text-lg">
-              Our structured learning journey includes Story Exploration,
-              Imagination Building, Expression Techniques, Character Role-Play
-              and Stage Storytelling, helping every child grow into a confident
-              storyteller.
-            </p>
-
-            {/* CTA */}
+            {/* BOOK NOW */}
 
             <div className="mt-8">
+
               <Button
                 onClick={handleBookNow}
                 size="lg"
                 className="h-14 rounded-xl bg-[#d9a520] px-10 text-lg font-bold text-black hover:bg-[#efc345]"
               >
-                Book Now
+                {data.buttonText}
                 <ArrowRight className="ml-3 h-5 w-5" />
               </Button>
+
             </div>
 
           </motion.div>
 
         </div>
+
       </div>
+
     </section>
   );
 };

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import axios from "axios";
+import GlodenTalesDescription from "./GoldenTalesDescriptionManager";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5000/api";
 const SERVER_BASE = import.meta.env.VITE_SERVER_BASE || "http://localhost:5000";
@@ -242,6 +243,8 @@ const AdminProgramsPage = () => {
             className="w-60 rounded"
           />
         )}
+
+        <GlodenTalesDescription />
       </div>
 
       <Button onClick={handleSave} disabled={loading}>

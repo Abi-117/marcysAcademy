@@ -24,6 +24,7 @@ import awardRoutes from "./routes/awardRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
 import goldenTalesRoutes from "./routes/goldenTales.js";
 import heroSlideRoutes from "./routes/heroSlides.js";
+import goldenTalesDescriptionRoutes from "./routes/goldenTalesDescriptionRoutes";
 
 
 dotenv.config();
@@ -60,6 +61,7 @@ app.use("/api/awards", awardRoutes);
 app.use("/api/book", bookRoutes);
 app.use("/api/golden-tales", goldenTalesRoutes);
 app.use("/api/hero-slides", heroSlideRoutes);
+app.use("/api/golden-tales-description", goldenTalesDescriptionRoutes);
 app.get("/", (req, res) => {
   res.send("Backend is live");
 });
