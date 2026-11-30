@@ -88,7 +88,7 @@ const GoldenTalesDescription = () => {
             className="flex flex-col justify-center"
           >
 
-            <h2 className="mb-6 font-serif text-3xl font-bold leading-tight text-[#e3b32c] sm:text-4xl lg:text-5xl whitespace-pre-line">
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-[#e3b32c] sm:text-4xl lg:text-5xl whitespace-pre-line">
               {data.heading}
             </h2>
 
