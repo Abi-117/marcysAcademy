@@ -1,18 +1,7 @@
 
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose from "mongoose";
 
-export interface IGoldenTalesDescription extends Document {
-  image: string;
-  heading: string;
-  description1: string;
-  description2: string;
-  description3: string;
-  buttonText: string;
-  phone: string;
-  isActive: boolean;
-}
-
-const GoldenTalesDescriptionSchema = new Schema<IGoldenTalesDescription>(
+const GoldenTalesDescriptionSchema = new mongoose.Schema(
   {
     image: {
       type: String,
@@ -57,7 +46,9 @@ const GoldenTalesDescriptionSchema = new Schema<IGoldenTalesDescription>(
   { timestamps: true }
 );
 
-export default mongoose.model<IGoldenTalesDescription>(
+const GoldenTalesDescription = mongoose.model(
   "GoldenTalesDescription",
   GoldenTalesDescriptionSchema
 );
+
+export default GoldenTalesDescription;
