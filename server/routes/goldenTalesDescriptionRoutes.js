@@ -1,12 +1,12 @@
 
 import express from "express";
-import GoldenTalesDescription from "../models/GoldenTalesDescription";
-import upload from "../middleware/upload";
+import GoldenTalesDescription from "../models/GoldenTalesDescription.js";
+import upload from "../middleware/upload.js";
 
 const router = express.Router();
 
 // PUBLIC - Fetch description content
-router.get("/", async (_req: Request, res: Response) => {
+router.get("/", async (_req, res) => {
   try {
     let data = await GoldenTalesDescription.findOne();
 
@@ -20,8 +20,9 @@ router.get("/", async (_req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to fetch content" });
   }
 });
+
 // UPDATE - Update content and upload image
-router.put("/", upload.single("image"), async (req: Request, res: Response) => {
+router.put("/", upload.single("image"), async (req, res) => {
   try {
     let data = await GoldenTalesDescription.findOne();
 
@@ -30,7 +31,7 @@ router.put("/", upload.single("image"), async (req: Request, res: Response) => {
     }
 
     if (req.file) {
-      const uploadedFile = req.file as any;
+      const uploadedFile = req.file;
 
       data.image =
         uploadedFile.path ||
@@ -39,13 +40,26 @@ router.put("/", upload.single("image"), async (req: Request, res: Response) => {
         data.image;
     }
 
-    if (req.body.heading !== undefined) data.heading = req.body.heading;
-    if (req.body.description1 !== undefined) data.description1 = req.body.description1;
-    if (req.body.description2 !== undefined) data.description2 = req.body.description2;
-    if (req.body.description3 !== undefined) data.description3 = req.body.description3;
-    if (req.body.buttonText !== undefined) data.buttonText = req.body.buttonText;
-    if (req.body.phone !== undefined) data.phone = req.body.phone;
-    if (req.body.isActive !== undefined) data.isActive = req.body.isActive === "true";
+    if (req.body.heading !== undefined)
+      data.heading = req.body.heading;
+
+    if (req.body.description1 !== undefined)
+      data.description1 = req.body.description1;
+
+    if (req.body.description2 !== undefined)
+      data.description2 = req.body.description2;
+
+    if (req.body.description3 !== undefined)
+      data.description3 = req.body.description3;
+
+    if (req.body.buttonText !== undefined)
+      data.buttonText = req.body.buttonText;
+
+    if (req.body.phone !== undefined)
+      data.phone = req.body.phone;
+
+    if (req.body.isActive !== undefined)
+      data.isActive = req.body.isActive === "true";
 
     await data.save();
 
