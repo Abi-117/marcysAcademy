@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import axios from "axios";
 import GlodenTalesDescription from "./GoldenTalesDescriptionManager";
+import sidebar from "./Sidebar";
+import Sidebar from "./Sidebar";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5000/api";
 const SERVER_BASE = import.meta.env.VITE_SERVER_BASE || "http://localhost:5000";
@@ -157,7 +159,10 @@ const AdminProgramsPage = () => {
   };
 
   return (
+    <div className="flex min-h-screen">
+      <Sidebar />
     <div className="p-10 space-y-10">
+    
       {/* Teachers Section */}
       <div className="p-6 border rounded-lg space-y-4">
         <h2 className="text-xl font-bold">
@@ -250,6 +255,7 @@ const AdminProgramsPage = () => {
       <Button onClick={handleSave} disabled={loading}>
         {loading ? "Saving..." : "Save All"}
       </Button>
+    </div>
     </div>
   );
 };
